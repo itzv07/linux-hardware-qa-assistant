@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hw-ask · Linux Hardware Q&amp;A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-base: #F6F4FA;
+      --bg-aurora-1: rgba(167, 139, 250, 0.28);
+      --bg-aurora-2: rgba(52, 211, 153, 0.18);
+      --bg-aurora-3: rgba(244, 114, 182, 0.14);
+
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.80);
+      --border-subtle: rgba(124, 58, 237, 0.14);
+
+      --text-primary: #111827;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-primary: #6D28D9;
+      --accent-primary-hover: #5B21B6;
+      --accent-secondary: #0D9488;
+      --accent-soft: rgba(109, 40, 217, 0.10);
+      --on-accent: #FFFFFF;
+
+      --shadow-glass: 0 12px 40px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-card: 0 10px 30px rgba(17, 24, 39, 0.06);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 26px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 10% 10%, var(--bg-aurora-1) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, var(--bg-aurora-2) 0px, transparent 48%),
+        radial-gradient(at 70% 88%, var(--bg-aurora-3) 0px, transparent 52%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      border-radius: var(--radius-lg);
+    }
+
+    .sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: fit-content;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pill.teal {
+      background: rgba(13, 148, 136, 0.10);
+      color: var(--accent-secondary);
+      border-color: rgba(13, 148, 136, 0.2);
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-bg-strong);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .spec-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .spec-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+    }
+
+    .spec-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .spec-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 60px);
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent-primary), #7C3AED);
+      color: var(--on-accent);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 6px;
+    }
+
+    .trace-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .trace-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .prompts-bar {
+      padding: 0 24px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .prompt-chip {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .composer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .composer input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-bg-strong);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .composer input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+    }
+
+    .btn-send {
+      background: var(--accent-primary);
+      color: var(--on-accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 20px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-send:hover { background: var(--accent-primary-hover); }
+    .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="glass sidebar">
+      <div>
+        <h1 class="brand-title">hw-ask</h1>
+        <p class="brand-sub">Read-only Linux hardware diagnostics</p>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill" id="modeBadge">mode: ...</span>
+        <span class="pill teal" id="providerBadge">provider: ...</span>
+      </div>
+
+      <div id="profileBox" style="display:none;">
+        <label class="field-label" for="profileSelect">Hardware Profile</label>
+        <select id="profileSelect"></select>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-head"><span class="spec-name">Processor</span></div>
+        <div class="spec-val" id="cpuVal">Loading...</div>
+        <div class="spec-meta" id="cpuMeta"></div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-head"><span class="spec-name">Memory</span></div>
+        <div class="spec-val" id="memVal">Loading...</div>
+        <div class="spec-meta" id="memMeta"></div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-head"><span class="spec-name">Storage</span></div>
+        <div class="spec-val" id="diskVal">Loading...</div>
+        <div class="spec-meta" id="diskMeta"></div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-head"><span class="spec-name">Graphics</span></div>
+        <div class="spec-val" id="gpuVal">Loading...</div>
+        <div class="spec-meta" id="gpuMeta"></div>
+      </div>
+    </aside>
+
+    <main class="glass chat-panel">
+      <header class="chat-header">
+        <div>
+          <h2 class="chat-title">Hardware Q&amp;A</h2>
+        </div>
+        <button class="btn-ghost" id="clearBtn" type="button">Clear Chat</button>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="msg assistant">Ask any question about CPU, RAM upgrade headroom, NVMe storage, GPU, or thermals. Every answer is grounded in allow-listed read-only system tools.</div>
+      </div>
+
+      <div class="prompts-bar">
+        <button class="prompt-chip" type="button" data-q="Can I add more RAM, and how much?">Can I add more RAM, and how much?</button>
+        <button class="prompt-chip" type="button" data-q="Is my SSD NVMe?">Is my SSD NVMe?</button>
+        <button class="prompt-chip" type="button" data-q="and what about the GPU?">and what about the GPU?</button>
+        <button class="prompt-chip" type="button" data-q="Give me full system specs">Full system specs</button>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <input id="queryInput" type="text" placeholder="Ask about your hardware..." autocomplete="off" required />
+        <button class="btn-send" id="sendBtn" type="submit">
+          <span>Ask</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const queryInput = document.getElementById('queryInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const profileBox = document.getElementById('profileBox');
+    const profileSelect = document.getElementById('profileSelect');
+
+    function appendMessage(role, text, tools = []) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      if (tools.length > 0) {
+        const trace = document.createElement('div');
+        trace.className = 'trace-row';
+        tools.forEach(t => {
+          const chip = document.createElement('span');
+          chip.className = 'trace-chip';
+          chip.textContent = `${t.tool_name} (${t.confidence})`;
+          trace.appendChild(chip);
+        });
+        div.appendChild(trace);
+      }
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function loadStatusAndSnapshot() {
+      const status = await fetch('/api/status').then(r => r.json());
+      document.getElementById('modeBadge').textContent = `mode: ${status.mode}`;
+      document.getElementById('providerBadge').textContent = `provider: ${status.provider}`;
+
+      if (status.mode === 'fixture') {
+        profileBox.style.display = 'block';
+        profileSelect.innerHTML = '';
+        status.available_profiles.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          if (p === status.profile) opt.selected = true;
+          profileSelect.appendChild(opt);
+        });
+      }
+
+      const snap = await fetch('/api/snapshot').then(r => r.json());
+      const cpu = snap.cpu.data;
+      document.getElementById('cpuVal').textContent = cpu.model_name || 'Unknown CPU';
+      document.getElementById('cpuMeta').textContent = `${cpu.physical_cores || '?'} cores / ${cpu.logical_threads || '?'} threads`;
+
+      const mem = snap.memory.data;
+      document.getElementById('memVal').textContent = mem.total_gb ? `${mem.total_gb} GB RAM` : 'Unknown';
+      document.getElementById('memMeta').textContent = mem.slots_total
+        ? `${mem.slots_used}/${mem.slots_total} slots · max ${mem.max_board_capacity_gb || '?'} GB`
+        : 'Slot data requires root (dmidecode)';
+
+      const devs = snap.storage.data.devices || [];
+      document.getElementById('diskVal').textContent = devs[0] ? `${devs[0].model || devs[0].name}` : 'Unknown';
+      document.getElementById('diskMeta').textContent = devs[0] ? `${devs[0].size_gb || '?'} GB · ${devs[0].media_type}` : '';
+
+      const gpus = snap.gpu.data.gpus || [];
+      document.getElementById('gpuVal').textContent = gpus.map(g => g.vendor || g.model).join(' + ') || 'Unknown';
+      document.getElementById('gpuMeta').textContent = gpus.map(g => g.kernel_driver || g.slot).join(', ');
+    }
+
+    async function submitQuery(q) {
+      if (!q.trim()) return;
+      appendMessage('user', q);
+      queryInput.value = '';
+      sendBtn.disabled = true;
+      try {
+        const res = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q })
+        }).then(r => r.json());
+        appendMessage('assistant', res.answer, res.tools_called || []);
+      } catch (err) {
+        appendMessage('assistant', `Request failed: ${err.message}`);
+      } finally {
+        sendBtn.disabled = false;
+        queryInput.focus();
+      }
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      submitQuery(queryInput.value);
+    });
+
+    document.querySelectorAll('.prompt-chip').forEach(btn => {
+      btn.addEventListener('click', () => submitQuery(btn.dataset.q));
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', async () => {
+      await fetch('/api/clear', { method: 'POST' });
+      messagesEl.innerHTML = '';
+      appendMessage('assistant', 'Conversation context cleared.');
+    });
+
+    profileSelect.addEventListener('change', async () => {
+      await fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ profile: profileSelect.value })
+      });
+      await loadStatusAndSnapshot();
+      appendMessage('assistant', `Switched fixture profile to ${profileSelect.value}.`);
+    });
+
+    loadStatusAndSnapshot();
+  </script>
+</body>
+</html>

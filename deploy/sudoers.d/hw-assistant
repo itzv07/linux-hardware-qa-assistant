@@ -1,0 +1,4 @@
+# Scoped read-only sudoers rule for Linux Hardware Q&A Assistant
+# Install to /etc/sudoers.d/hw-assistant (chmod 0440)
+# Replace <USERNAME> with the unprivileged user running hw-ask.
+<USERNAME> ALL=(root) NOPASSWD: /usr/sbin/dmidecode -t memory
