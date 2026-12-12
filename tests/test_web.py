@@ -23,5 +23,9 @@ def test_web_ui_and_api_flow():
     assert ask.status_code == 200
     assert "NVMe" in ask.json()["answer"]
 
+    prov = client.post("/api/provider", json={"provider": "deterministic"})
+    assert prov.status_code == 200
+    assert prov.json()["provider"] == "deterministic"
+
     cleared = client.post("/api/clear")
     assert cleared.status_code == 200

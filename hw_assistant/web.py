@@ -27,6 +27,10 @@ class ProfileRequest(BaseModel):
     profile: str
 
 
+class ProviderRequest(BaseModel):
+    provider: str
+
+
 class _RuntimeState:
     def __init__(self) -> None:
         self.settings = Settings()
@@ -60,6 +64,14 @@ def get_status() -> dict[str, Any]:
         "profile": profile,
         "available_profiles": list(AVAILABLE_PROFILES.keys()),
         "provider": state.settings.hw_llm_provider,
+        "available_providers": [
+            "deterministic",
+            "ollama",
+            "local_openai",
+            "gemini",
+            "openai",
+            "anthropic",
+        ],
         "privacy_redaction": state.settings.hw_privacy_redact_identifiers,
         "tools": [
             {"name": t.name, "description": t.description}
@@ -100,6 +112,15 @@ def switch_profile(req: ProfileRequest) -> dict[str, Any]:
     state.executor.set_profile(req.profile)
     state.agent.clear_history()
     return {"profile": req.profile}
+
+
+@app.post("/api/provider")
+def switch_provider(req: ProviderRequest) -> dict[str, Any]:
+    allowed = {"deterministic", "ollama", "local_openai", "gemini", "openai", "anthropic"}
+    if req.provider not in allowed:
+        raise HTTPException(status_code=400, detail=f"Unknown provider: {req.provider}")
+    state.settings.hw_llm_provider = req.provider  # type: ignore[assignment]
+    return {"provider": state.settings.hw_llm_provider}
 
 
 @app.post("/api/clear")

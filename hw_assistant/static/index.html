@@ -1,432 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>hw-ask · Linux Hardware Q&amp;A</title>
+  <title>hw-ask — Linux Hardware Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2396B089'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#131313',
+            'obsidian-low': '#1C1B1B',
+            'obsidian-mid': '#201F1F',
+            'obsidian-high': '#2A2A2A',
+            'obsidian-inset': '#0E0E0E',
+            'obsidian-rule': '#2A2A2A',
+            'ivory': '#FAF8F5',
+            'ivory-low': '#F5F2EB',
+            'ivory-high': '#E9E4D9',
+            'ivory-rule': '#DFD9CD',
+            'ink-dark': '#111111',
+            'ink-dark-muted': '#4A4A46',
+            'ink-light': '#E5E2E1',
+            'ink-light-muted': '#B5B4AE',
+            'sage-telemetry': '#96B089',
+            'sage-ink': '#162112',
+            'sand-accent': '#D6C29F'
+          },
+          fontFamily: {
+            'serif': ['"Bodoni Moda"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace']
+          },
+          borderRadius: {
+            'none': '0px',
+            'full': '9999px'
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --font-heading: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --bg-base: #F6F4FA;
-      --bg-aurora-1: rgba(167, 139, 250, 0.28);
-      --bg-aurora-2: rgba(52, 211, 153, 0.18);
-      --bg-aurora-3: rgba(244, 114, 182, 0.14);
-
-      --glass-bg: rgba(255, 255, 255, 0.74);
-      --glass-bg-strong: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.80);
-      --border-subtle: rgba(124, 58, 237, 0.14);
-
-      --text-primary: #111827;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-
-      --accent-primary: #6D28D9;
-      --accent-primary-hover: #5B21B6;
-      --accent-secondary: #0D9488;
-      --accent-soft: rgba(109, 40, 217, 0.10);
-      --on-accent: #FFFFFF;
-
-      --shadow-glass: 0 12px 40px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --shadow-card: 0 10px 30px rgba(17, 24, 39, 0.06);
-      --radius-sm: 12px;
-      --radius-md: 20px;
-      --radius-lg: 26px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--text-primary);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(at 10% 10%, var(--bg-aurora-1) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, var(--bg-aurora-2) 0px, transparent 48%),
-        radial-gradient(at 70% 88%, var(--bg-aurora-3) 0px, transparent 52%);
-      background-attachment: fixed;
-      min-height: 100vh;
-      line-height: 1.5;
+    .md-body p { margin: 0 0 10px; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body ul { margin: 6px 0 10px 18px; list-style: square; display: flex; flex-direction: column; gap: 4px; }
+    .md-body strong { font-weight: 600; }
+    .md-body code {
+      font-family: "Space Mono", monospace;
+      font-size: 0.85em;
+      padding: 1px 6px;
+      border: 1px solid rgba(150, 176, 137, 0.35);
+      background: rgba(150, 176, 137, 0.10);
     }
-
-    .shell {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 20px 36px;
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 22px;
-    }
-
-    @media (max-width: 960px) {
-      .shell { grid-template-columns: 1fr; }
-    }
-
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-glass);
-      border-radius: var(--radius-lg);
-    }
-
-    .sidebar {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      height: fit-content;
-    }
-
-    .brand-title {
-      font-family: var(--font-heading);
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .pill.teal {
-      background: rgba(13, 148, 136, 0.10);
-      color: var(--accent-secondary);
-      border-color: rgba(13, 148, 136, 0.2);
-    }
-
-    .field-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--glass-bg-strong);
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .spec-card {
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .spec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .spec-name {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-primary);
-    }
-
-    .spec-val {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .spec-meta {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      font-family: var(--font-mono);
-    }
-
-    .chat-panel {
-      display: flex;
-      flex-direction: column;
-      height: calc(100vh - 60px);
-      min-height: 620px;
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .chat-title {
-      font-family: var(--font-heading);
-      font-size: 1.55rem;
-      font-weight: 700;
-    }
-
-    .btn-ghost {
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      border-radius: var(--radius-sm);
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-ghost:hover {
-      color: var(--accent-primary);
-      border-color: var(--accent-primary);
-    }
-
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .msg {
-      max-width: 82%;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      font-size: 0.94rem;
-      white-space: pre-wrap;
-      box-shadow: var(--shadow-card);
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, var(--accent-primary), #7C3AED);
-      color: var(--on-accent);
-      border-bottom-right-radius: 6px;
-    }
-
-    .msg.assistant {
-      align-self: flex-start;
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--border-subtle);
-      border-bottom-left-radius: 6px;
-      white-space: normal;
-    }
-
-    .msg.assistant p { margin: 0 0 8px; }
-    .msg.assistant p:last-child { margin-bottom: 0; }
-    .msg.assistant ul { margin: 6px 0 8px 18px; display: flex; flex-direction: column; gap: 4px; }
-    .msg.assistant strong { font-weight: 700; color: var(--text-primary); }
-    .msg.assistant code {
-      font-family: var(--font-mono);
-      font-size: 0.84em;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-    }
-
-    .trace-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-subtle);
-    }
-
-    .trace-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-    }
-
-    .prompts-bar {
-      padding: 0 24px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .prompt-chip {
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .prompt-chip:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-    }
-
-    .composer {
-      padding: 16px 24px 20px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.45);
-    }
-
-    .composer input {
-      flex: 1;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--glass-bg-strong);
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      color: var(--text-primary);
-      outline: none;
-    }
-
-    .composer input:focus {
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
-    }
-
-    .btn-send {
-      background: var(--accent-primary);
-      color: var(--on-accent);
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 0 20px;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.15s ease;
-    }
-
-    .btn-send:hover { background: var(--accent-primary-hover); }
-    .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
   </style>
 </head>
-<body>
-  <div class="shell">
-    <aside class="glass sidebar">
-      <div>
-        <h1 class="brand-title">hw-ask</h1>
-        <p class="brand-sub">Read-only Linux hardware diagnostics</p>
+<body class="bg-ivory dark:bg-obsidian text-ink-dark dark:text-ink-light font-sans antialiased selection:bg-sage-telemetry selection:text-sage-ink">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Architectural Sidebar -->
+    <aside class="lg:w-[304px] lg:shrink-0 lg:min-h-screen bg-ivory-low dark:bg-obsidian-low border-b lg:border-b-0 lg:border-r border-ivory-rule dark:border-obsidian-rule p-6 flex flex-col justify-between gap-8 lg:sticky lg:top-0 lg:self-start">
+      <div class="flex flex-col gap-6">
+        <!-- Editorial Masthead -->
+        <div class="flex flex-col gap-1 pb-4 border-b border-ivory-rule dark:border-obsidian-rule">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-ink-dark-muted dark:text-ink-light-muted">HW-ASK // 02</span>
+            <span class="w-2 h-2 rounded-full bg-sage-telemetry" title="Read-only policy active"></span>
+          </div>
+          <h1 class="font-serif text-[30px] leading-[34px] tracking-tight text-ink-dark dark:text-ink-light">
+            Hardware<em class="italic font-normal text-sage-telemetry">Index</em>
+          </h1>
+          <span class="font-mono text-[11px] tracking-[0.04em] uppercase text-ink-dark-muted dark:text-ink-light-muted">LINUX DIAGNOSTIC TERMINAL</span>
+        </div>
+
+        <!-- Hardware Telemetry Cards -->
+        <div class="flex flex-col gap-3">
+          <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-ink-dark-muted dark:text-ink-light-muted">00 // SYSTEM TELEMETRY</span>
+
+          <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory dark:bg-obsidian-mid p-3.5">
+            <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-1">PROCESSOR</div>
+            <div class="text-[13px] font-semibold leading-snug" id="cpuVal">Loading...</div>
+            <div class="font-mono text-[11px] text-ink-dark-muted dark:text-ink-light-muted mt-1" id="cpuMeta"></div>
+          </div>
+
+          <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory dark:bg-obsidian-mid p-3.5">
+            <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-1">MEMORY</div>
+            <div class="text-[13px] font-semibold leading-snug" id="memVal">Loading...</div>
+            <div class="font-mono text-[11px] text-ink-dark-muted dark:text-ink-light-muted mt-1" id="memMeta"></div>
+          </div>
+
+          <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory dark:bg-obsidian-mid p-3.5">
+            <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-1">STORAGE</div>
+            <div class="text-[13px] font-semibold leading-snug" id="diskVal">Loading...</div>
+            <div class="font-mono text-[11px] text-ink-dark-muted dark:text-ink-light-muted mt-1" id="diskMeta"></div>
+          </div>
+
+          <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory dark:bg-obsidian-mid p-3.5">
+            <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-1">GRAPHICS</div>
+            <div class="text-[13px] font-semibold leading-snug" id="gpuVal">Loading...</div>
+            <div class="font-mono text-[11px] text-ink-dark-muted dark:text-ink-light-muted mt-1" id="gpuMeta"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="pill-row">
-        <span class="pill" id="modeBadge">mode: ...</span>
-        <span class="pill teal" id="providerBadge">provider: ...</span>
-      </div>
+      <!-- Runtime Controls -->
+      <div class="flex flex-col gap-3 pt-4 border-t border-ivory-rule dark:border-obsidian-rule">
+        <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-ink-dark-muted dark:text-ink-light-muted">01 // RUNTIME</span>
 
-      <div id="profileBox" style="display:none;">
-        <label class="field-label" for="profileSelect">Hardware Profile</label>
-        <select id="profileSelect"></select>
-      </div>
+        <div>
+          <label for="providerSelect" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-dark-muted dark:text-ink-light-muted mb-1">Inference Engine</label>
+          <select id="providerSelect" class="w-full bg-ivory dark:bg-obsidian-inset border border-ivory-rule dark:border-obsidian-rule text-[12px] font-mono px-2.5 py-2 focus:border-sage-telemetry focus:ring-0"></select>
+        </div>
 
-      <div class="spec-card">
-        <div class="spec-head"><span class="spec-name">Processor</span></div>
-        <div class="spec-val" id="cpuVal">Loading...</div>
-        <div class="spec-meta" id="cpuMeta"></div>
-      </div>
+        <div id="profileBox" class="hidden">
+          <label for="profileSelect" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-dark-muted dark:text-ink-light-muted mb-1">Fixture Snapshot</label>
+          <select id="profileSelect" class="w-full bg-ivory dark:bg-obsidian-inset border border-ivory-rule dark:border-obsidian-rule text-[12px] font-mono px-2.5 py-2 focus:border-sage-telemetry focus:ring-0"></select>
+        </div>
 
-      <div class="spec-card">
-        <div class="spec-head"><span class="spec-name">Memory</span></div>
-        <div class="spec-val" id="memVal">Loading...</div>
-        <div class="spec-meta" id="memMeta"></div>
-      </div>
-
-      <div class="spec-card">
-        <div class="spec-head"><span class="spec-name">Storage</span></div>
-        <div class="spec-val" id="diskVal">Loading...</div>
-        <div class="spec-meta" id="diskMeta"></div>
-      </div>
-
-      <div class="spec-card">
-        <div class="spec-head"><span class="spec-name">Graphics</span></div>
-        <div class="spec-val" id="gpuVal">Loading...</div>
-        <div class="spec-meta" id="gpuMeta"></div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-mono text-[11px] text-ink-dark-muted dark:text-ink-light-muted" id="modeBadge">MODE: ...</span>
+          <button type="button" id="themeBtn" class="font-mono text-[11px] uppercase tracking-[0.08em] px-2.5 py-1 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry transition-colors">
+            LIGHT
+          </button>
+        </div>
       </div>
     </aside>
 
-    <main class="glass chat-panel">
-      <header class="chat-header">
+    <!-- Main Diagnostic Workspace -->
+    <main class="flex-1 flex flex-col min-h-screen">
+      <!-- Top Bar -->
+      <header class="px-6 lg:px-10 py-5 border-b border-ivory-rule dark:border-obsidian-rule flex items-center justify-between gap-4 bg-ivory-low/60 dark:bg-obsidian-low/60">
         <div>
-          <h2 class="chat-title">Hardware Q&amp;A</h2>
+          <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-sage-telemetry" id="providerSubline">LOCAL OFFLINE // DETERMINISTIC</div>
+          <h2 class="font-serif text-[26px] leading-[32px] tracking-tight mt-0.5">System Inspection &amp; Q&amp;A</h2>
         </div>
-        <button class="btn-ghost" id="clearBtn" type="button">Clear Chat</button>
+        <button type="button" id="clearBtn" class="font-mono text-[11px] uppercase tracking-[0.1em] px-4 py-2.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors">
+          CLEAR LOG
+        </button>
       </header>
 
-      <div class="messages" id="messages">
-        <div class="msg assistant">Ask any question about CPU, RAM upgrade headroom, NVMe storage, GPU, or thermals. Every answer is grounded in allow-listed read-only system tools.</div>
+      <!-- Conversation Thread -->
+      <div id="messages" class="flex-1 overflow-y-auto px-6 lg:px-10 py-8 flex flex-col gap-5">
+        <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low p-5 max-w-3xl">
+          <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-2">SYSTEM // READY</div>
+          <div class="md-body text-[15px] leading-[24px]">Ask any question about CPU topology, RAM slots and upgrade headroom, NVMe storage, GPU drivers, or thermals. Responses are grounded in allow-listed, read-only system tools.</div>
+        </div>
       </div>
 
-      <div class="prompts-bar">
-        <button class="prompt-chip" type="button" data-q="Can I add more RAM, and how much?">Can I add more RAM, and how much?</button>
-        <button class="prompt-chip" type="button" data-q="Is my SSD NVMe?">Is my SSD NVMe?</button>
-        <button class="prompt-chip" type="button" data-q="and what about the GPU?">and what about the GPU?</button>
-        <button class="prompt-chip" type="button" data-q="Give me full system specs">Full system specs</button>
-      </div>
+      <!-- Quick Prompts + Composer -->
+      <footer class="border-t border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low px-6 lg:px-10 py-5 flex flex-col gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="Can I add more RAM, and how much?">Can I add more RAM, and how much?</button>
+          <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="Is my SSD NVMe?">Is my SSD NVMe?</button>
+          <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="and what about the GPU?">and what about the GPU?</button>
+          <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="Give me full system specs">Full system specs</button>
+        </div>
 
-      <form class="composer" id="chatForm">
-        <input id="queryInput" type="text" placeholder="Ask about your hardware..." autocomplete="off" required />
-        <button class="btn-send" id="sendBtn" type="submit">
-          <span>Ask</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-          </svg>
-        </button>
-      </form>
+        <form id="chatForm" class="flex gap-3">
+          <input id="queryInput" type="text" placeholder="Query local hardware (e.g. Can I upgrade my RAM?)..." autocomplete="off" required
+            class="flex-1 bg-ivory dark:bg-obsidian-inset border border-ivory-rule dark:border-obsidian-rule px-4 py-3 text-[15px] focus:border-sage-telemetry focus:ring-0" />
+          <button id="sendBtn" type="submit"
+            class="bg-ink-dark dark:bg-sage-telemetry text-ivory dark:text-sage-ink font-mono text-[12px] font-bold uppercase tracking-[0.12em] px-6 py-3 hover:opacity-90 disabled:opacity-50 transition-opacity">
+            INSPECT
+          </button>
+        </form>
+      </footer>
     </main>
   </div>
 
@@ -436,12 +186,21 @@
     const sendBtn = document.getElementById('sendBtn');
     const profileBox = document.getElementById('profileBox');
     const profileSelect = document.getElementById('profileSelect');
+    const providerSelect = document.getElementById('providerSelect');
+    const providerSubline = document.getElementById('providerSubline');
+    const themeBtn = document.getElementById('themeBtn');
+
+    const PROVIDER_LABELS = {
+      deterministic: 'deterministic (Offline · Zero-LLM)',
+      ollama: 'ollama (Local LLM · Offline)',
+      local_openai: 'local_openai (vLLM / llama.cpp)',
+      gemini: 'gemini (Cloud · Redacted)',
+      openai: 'openai (Cloud · Redacted)',
+      anthropic: 'anthropic (Claude Haiku · Redacted)'
+    };
 
     function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function formatInline(str) {
@@ -454,60 +213,61 @@
       const lines = text.split(/\r?\n/);
       let html = '';
       let inList = false;
-
       for (const line of lines) {
         const bulletMatch = line.match(/^\s*[-*]\s+(.+)$/);
         if (bulletMatch) {
-          if (!inList) {
-            html += '<ul>';
-            inList = true;
-          }
+          if (!inList) { html += '<ul>'; inList = true; }
           html += `<li>${formatInline(bulletMatch[1])}</li>`;
         } else {
-          if (inList) {
-            html += '</ul>';
-            inList = false;
-          }
+          if (inList) { html += '</ul>'; inList = false; }
           const trimmed = line.trim();
-          if (trimmed) {
-            html += `<p>${formatInline(trimmed)}</p>`;
-          }
+          if (trimmed) html += `<p>${formatInline(trimmed)}</p>`;
         }
       }
       if (inList) html += '</ul>';
       return html || escapeHtml(text);
     }
 
-    function appendMessage(role, text, tools = []) {
-      const div = document.createElement('div');
-      div.className = `msg ${role}`;
-      if (role === 'assistant') {
-        div.innerHTML = renderSafeMarkdown(text);
+    function updateProviderSubline(p) {
+      const isLocal = p === 'deterministic' || p === 'ollama' || p === 'local_openai';
+      providerSubline.textContent = `${isLocal ? 'LOCAL OFFLINE' : 'CLOUD (REDACTED)'} // ${p.toUpperCase()}`;
+    }
+
+    function appendMessage(role, text, tools = [], providerUsed = '') {
+      const card = document.createElement('div');
+      if (role === 'user') {
+        card.className = 'self-end border border-sage-telemetry/50 bg-ivory-high dark:bg-obsidian-high px-5 py-3.5 max-w-2xl';
+        card.innerHTML = `<div class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-dark-muted dark:text-ink-light-muted mb-1">USER</div><div class="text-[15px]">${escapeHtml(text)}</div>`;
       } else {
-        div.textContent = text;
+        card.className = 'self-start border border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low p-5 max-w-3xl w-full';
+        const header = providerUsed ? `ASSISTANT // ${escapeHtml(providerUsed.toUpperCase())}` : 'ASSISTANT';
+        let traceHtml = '';
+        if (tools.length > 0) {
+          const chips = tools.map(t => `<span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-1 border border-ivory-rule dark:border-obsidian-rule text-sage-telemetry">${escapeHtml(t.tool_name)} · ${escapeHtml(t.confidence)}</span>`).join('');
+          traceHtml = `<div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-ivory-rule dark:border-obsidian-rule">${chips}</div>`;
+        }
+        card.innerHTML = `<div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-2">${header}</div><div class="md-body text-[15px] leading-[24px]">${renderSafeMarkdown(text)}</div>${traceHtml}`;
       }
-      if (tools.length > 0) {
-        const trace = document.createElement('div');
-        trace.className = 'trace-row';
-        tools.forEach(t => {
-          const chip = document.createElement('span');
-          chip.className = 'trace-chip';
-          chip.textContent = `${t.tool_name} (${t.confidence})`;
-          trace.appendChild(chip);
-        });
-        div.appendChild(trace);
-      }
-      messagesEl.appendChild(div);
+      messagesEl.appendChild(card);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     async function loadStatusAndSnapshot() {
       const status = await fetch('/api/status').then(r => r.json());
-      document.getElementById('modeBadge').textContent = `mode: ${status.mode}`;
-      document.getElementById('providerBadge').textContent = `provider: ${status.provider}`;
+      document.getElementById('modeBadge').textContent = `MODE: ${status.mode.toUpperCase()}`;
+      updateProviderSubline(status.provider);
+
+      providerSelect.innerHTML = '';
+      (status.available_providers || []).forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = PROVIDER_LABELS[p] || p;
+        if (p === status.provider) opt.selected = true;
+        providerSelect.appendChild(opt);
+      });
 
       if (status.mode === 'fixture') {
-        profileBox.style.display = 'block';
+        profileBox.classList.remove('hidden');
         profileSelect.innerHTML = '';
         status.available_profiles.forEach(p => {
           const opt = document.createElement('option');
@@ -521,21 +281,21 @@
       const snap = await fetch('/api/snapshot').then(r => r.json());
       const cpu = snap.cpu.data;
       document.getElementById('cpuVal').textContent = cpu.model_name || 'Unknown CPU';
-      document.getElementById('cpuMeta').textContent = `${cpu.physical_cores || '?'} cores / ${cpu.logical_threads || '?'} threads`;
+      document.getElementById('cpuMeta').textContent = `${cpu.physical_cores || '?'} CORES / ${cpu.logical_threads || '?'} THREADS`;
 
       const mem = snap.memory.data;
       document.getElementById('memVal').textContent = mem.total_gb ? `${mem.total_gb} GB RAM` : 'Unknown';
       document.getElementById('memMeta').textContent = mem.slots_total
-        ? `${mem.slots_used}/${mem.slots_total} slots · max ${mem.max_board_capacity_gb || '?'} GB`
-        : 'Slot data requires root (dmidecode)';
+        ? `${mem.slots_used}/${mem.slots_total} SLOTS · MAX ${mem.max_board_capacity_gb || '?'} GB`
+        : 'SLOTS REQUIRE ROOT (DMIDECODE)';
 
       const devs = snap.storage.data.devices || [];
-      document.getElementById('diskVal').textContent = devs[0] ? `${devs[0].model || devs[0].name}` : 'Unknown';
-      document.getElementById('diskMeta').textContent = devs[0] ? `${devs[0].size_gb || '?'} GB · ${devs[0].media_type}` : '';
+      document.getElementById('diskVal').textContent = devs[0] ? (devs[0].model || devs[0].name) : 'Unknown';
+      document.getElementById('diskMeta').textContent = devs[0] ? `${devs[0].size_gb || '?'} GB · ${(devs[0].media_type || '').toUpperCase()}` : '';
 
       const gpus = snap.gpu.data.gpus || [];
       document.getElementById('gpuVal').textContent = gpus.map(g => g.vendor || g.model).join(' + ') || 'Unknown';
-      document.getElementById('gpuMeta').textContent = gpus.map(g => g.kernel_driver || g.slot).join(', ');
+      document.getElementById('gpuMeta').textContent = gpus.map(g => g.kernel_driver || g.slot).join(', ').toUpperCase();
     }
 
     async function submitQuery(q) {
@@ -549,7 +309,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ query: q })
         }).then(r => r.json());
-        appendMessage('assistant', res.answer, res.tools_called || []);
+        appendMessage('assistant', res.answer, res.tools_called || [], res.provider_used || '');
       } catch (err) {
         appendMessage('assistant', `Request failed: ${err.message}`);
       } finally {
@@ -570,7 +330,17 @@
     document.getElementById('clearBtn').addEventListener('click', async () => {
       await fetch('/api/clear', { method: 'POST' });
       messagesEl.innerHTML = '';
-      appendMessage('assistant', 'Conversation context cleared.');
+      appendMessage('assistant', 'Conversation log cleared.');
+    });
+
+    providerSelect.addEventListener('change', async () => {
+      const res = await fetch('/api/provider', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ provider: providerSelect.value })
+      }).then(r => r.json());
+      updateProviderSubline(res.provider);
+      appendMessage('assistant', `Switched inference engine to \`${res.provider}\`.`);
     });
 
     profileSelect.addEventListener('change', async () => {
@@ -580,7 +350,13 @@
         body: JSON.stringify({ profile: profileSelect.value })
       });
       await loadStatusAndSnapshot();
-      appendMessage('assistant', `Switched fixture profile to ${profileSelect.value}.`);
+      appendMessage('assistant', `Switched fixture snapshot to \`${profileSelect.value}\`.`);
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      themeBtn.textContent = isDark ? 'LIGHT' : 'DARK';
     });
 
     loadStatusAndSnapshot();
