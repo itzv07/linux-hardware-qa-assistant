@@ -68,10 +68,10 @@
 </head>
 <body class="bg-ivory dark:bg-obsidian text-ink-dark dark:text-ink-light font-sans antialiased selection:bg-sage-telemetry selection:text-sage-ink">
 
-  <div class="min-h-screen flex flex-col lg:flex-row">
+  <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
 
     <!-- Persistent Architectural Sidebar -->
-    <aside class="lg:w-[304px] lg:shrink-0 lg:min-h-screen bg-ivory-low dark:bg-obsidian-low border-b lg:border-b-0 lg:border-r border-ivory-rule dark:border-obsidian-rule p-6 flex flex-col justify-between gap-8 lg:sticky lg:top-0 lg:self-start">
+    <aside class="lg:w-[304px] lg:shrink-0 lg:h-screen lg:overflow-y-auto bg-ivory-low dark:bg-obsidian-low border-b lg:border-b-0 lg:border-r border-ivory-rule dark:border-obsidian-rule p-6 flex flex-col justify-between gap-8">
       <div class="flex flex-col gap-6">
         <!-- Editorial Masthead -->
         <div class="flex flex-col gap-1 pb-4 border-b border-ivory-rule dark:border-obsidian-rule">
@@ -139,9 +139,9 @@
     </aside>
 
     <!-- Main Diagnostic Workspace -->
-    <main class="flex-1 flex flex-col min-h-screen">
+    <main class="flex-1 flex flex-col min-h-screen lg:min-h-0 lg:h-screen lg:overflow-hidden">
       <!-- Top Bar -->
-      <header class="px-6 lg:px-10 py-5 border-b border-ivory-rule dark:border-obsidian-rule flex items-center justify-between gap-4 bg-ivory-low/60 dark:bg-obsidian-low/60">
+      <header class="shrink-0 px-6 lg:px-10 py-5 border-b border-ivory-rule dark:border-obsidian-rule flex items-center justify-between gap-4 bg-ivory-low/60 dark:bg-obsidian-low/60">
         <div>
           <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-sage-telemetry" id="providerSubline">LOCAL OFFLINE // DETERMINISTIC</div>
           <h2 class="font-serif text-[26px] leading-[32px] tracking-tight mt-0.5">System Inspection &amp; Q&amp;A</h2>
@@ -152,7 +152,7 @@
       </header>
 
       <!-- Conversation Thread -->
-      <div id="messages" class="flex-1 overflow-y-auto px-6 lg:px-10 py-8 flex flex-col gap-5">
+      <div id="messages" class="flex-1 min-h-0 overflow-y-auto px-6 lg:px-10 py-8 flex flex-col gap-5">
         <div class="border border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low p-5 max-w-3xl">
           <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-sage-telemetry mb-2">SYSTEM // READY</div>
           <div class="md-body text-[15px] leading-[24px]">Ask any question about CPU topology, RAM slots and upgrade headroom, NVMe storage, GPU drivers, or thermals. Responses are grounded in allow-listed, read-only system tools.</div>
@@ -160,7 +160,7 @@
       </div>
 
       <!-- Quick Prompts + Composer -->
-      <footer class="border-t border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low px-6 lg:px-10 py-5 flex flex-col gap-3">
+      <footer class="shrink-0 border-t border-ivory-rule dark:border-obsidian-rule bg-ivory-low dark:bg-obsidian-low px-6 lg:px-10 py-5 flex flex-col gap-3">
         <div class="flex flex-wrap gap-2">
           <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="Can I add more RAM, and how much?">Can I add more RAM, and how much?</button>
           <button type="button" class="prompt-chip font-mono text-[11px] px-3 py-1.5 border border-ivory-rule dark:border-obsidian-rule hover:border-sage-telemetry hover:text-sage-telemetry transition-colors" data-q="Is my SSD NVMe?">Is my SSD NVMe?</button>
