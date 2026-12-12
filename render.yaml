@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: linux-hardware-qa-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn hw_assistant.web:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HW_EXECUTION_MODE
+        value: fixture
+      - key: HW_FIXTURE_PROFILE
+        value: thinkpad_16gb_1of2
+      - key: HW_LLM_PROVIDER
+        value: deterministic
