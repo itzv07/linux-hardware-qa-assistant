@@ -252,6 +252,20 @@
       background: var(--glass-bg-strong);
       border: 1px solid var(--border-subtle);
       border-bottom-left-radius: 6px;
+      white-space: normal;
+    }
+
+    .msg.assistant p { margin: 0 0 8px; }
+    .msg.assistant p:last-child { margin-bottom: 0; }
+    .msg.assistant ul { margin: 6px 0 8px 18px; display: flex; flex-direction: column; gap: 4px; }
+    .msg.assistant strong { font-weight: 700; color: var(--text-primary); }
+    .msg.assistant code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
     }
 
     .trace-row {
@@ -423,10 +437,55 @@
     const profileBox = document.getElementById('profileBox');
     const profileSelect = document.getElementById('profileSelect');
 
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatInline(str) {
+      return escapeHtml(str)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function renderSafeMarkdown(text) {
+      const lines = text.split(/\r?\n/);
+      let html = '';
+      let inList = false;
+
+      for (const line of lines) {
+        const bulletMatch = line.match(/^\s*[-*]\s+(.+)$/);
+        if (bulletMatch) {
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+          html += `<li>${formatInline(bulletMatch[1])}</li>`;
+        } else {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          const trimmed = line.trim();
+          if (trimmed) {
+            html += `<p>${formatInline(trimmed)}</p>`;
+          }
+        }
+      }
+      if (inList) html += '</ul>';
+      return html || escapeHtml(text);
+    }
+
     function appendMessage(role, text, tools = []) {
       const div = document.createElement('div');
       div.className = `msg ${role}`;
-      div.textContent = text;
+      if (role === 'assistant') {
+        div.innerHTML = renderSafeMarkdown(text);
+      } else {
+        div.textContent = text;
+      }
       if (tools.length > 0) {
         const trace = document.createElement('div');
         trace.className = 'trace-row';
